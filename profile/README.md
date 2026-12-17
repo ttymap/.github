@@ -2,7 +2,7 @@
 
 # ttymap
 
-A 3D map of the whole Earth in your terminal, drawn in Unicode Braille, and scriptable in Lua.
+The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all of it in Lua.
 
 - [ttymap](https://github.com/Kohei-Wada/ttymap): the map itself
 - [Bundled plugins](https://github.com/Kohei-Wada/ttymap/blob/main/docs/plugins.md): flight, aircraft, satellites, earthquakes and more
