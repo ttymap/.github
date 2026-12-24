@@ -12,6 +12,7 @@ The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all
 
 - [ttymap-creatures](https://github.com/ttymap/ttymap-creatures): a dragon, whales, a wyvern and a phoenix to fly with, and a dragon to ride
 - [ttymap-demos](https://github.com/ttymap/ttymap-demos): scripted scenes for the 3D view
+- [ttymap-directions](https://github.com/ttymap/ttymap-directions): a route by car, bicycle or on foot, its turns, and a flight along it
 
 Declare the ones you want in `~/.config/ttymap/init.lua`; ttymap fetches them on the next start:
 
@@ -19,6 +20,7 @@ Declare the ones you want in `~/.config/ttymap/init.lua`; ttymap fetches them on
 require("ttymap.pack").setup({
     "ttymap/ttymap-creatures",
     "ttymap/ttymap-demos",
+    "ttymap/ttymap-directions",
 })
 ```
 
