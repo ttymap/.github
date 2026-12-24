@@ -8,6 +8,20 @@ The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all
 - [Bundled plugins](https://github.com/Kohei-Wada/ttymap/blob/main/docs/plugins.md): flight, aircraft, satellites, earthquakes and more
 - [ttymap-hello](https://github.com/ttymap/ttymap-hello): a tiny example plugin to start your own from
 
+## Plugins to add
+
+- [ttymap-creatures](https://github.com/ttymap/ttymap-creatures): a dragon, whales, a wyvern and a phoenix to fly with, and a dragon to ride
+- [ttymap-demos](https://github.com/ttymap/ttymap-demos): scripted scenes for the 3D view
+
+Declare the ones you want in `~/.config/ttymap/init.lua`; ttymap fetches them on the next start:
+
+```lua
+require("ttymap.pack").setup({
+    "ttymap/ttymap-creatures",
+    "ttymap/ttymap-demos",
+})
+```
+
 ---
 
 The logo is Pangaea, 250 million years ago, before there were countries. It is redrawn in dots from the PALEOMAP reconstruction by C. R. Scotese ([PALEOMAP PaleoAtlas for GPlates](https://zenodo.org/records/10596610), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), through the [GPlates Web Service](https://gwsdoc.gplates.org/).
