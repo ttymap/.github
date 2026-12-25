@@ -10,6 +10,7 @@ The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all
 
 ## Plugins to add
 
+- [ttymap-cars](https://github.com/ttymap/ttymap-cars): a red coupe, a wedge, a kei truck, a city bus and a formula car to drive through the streets and over the bridges
 - [ttymap-creatures](https://github.com/ttymap/ttymap-creatures): a dragon, whales, a wyvern and a phoenix to fly with, and a dragon to ride
 - [ttymap-demos](https://github.com/ttymap/ttymap-demos): scripted scenes for the 3D view
 - [ttymap-directions](https://github.com/ttymap/ttymap-directions): a route by car, bicycle, on foot or by train and bus, its turns, and a flight along it
@@ -18,6 +19,7 @@ Declare the ones you want in `~/.config/ttymap/init.lua`; ttymap fetches them on
 
 ```lua
 require("ttymap.pack").setup({
+    "ttymap/ttymap-cars",
     "ttymap/ttymap-creatures",
     "ttymap/ttymap-demos",
     "ttymap/ttymap-directions",
