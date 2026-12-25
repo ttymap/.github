@@ -1,0 +1,54 @@
+# Form, lint and types of a plugin's Lua, as ttymap checks its own (`make lua-lint`):
+# the tools ttymap's flake.lock pins and ttymap's Lua as the library, both from its latest release.
+name: lua-lint
+on: workflow_call
+permissions:
+  contents: read
+jobs:
+  lua-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+      - name: Tools, settings and ttymap's Lua at its latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R Kohei-Wada/ttymap --json tagName -q .tagName)
+          ttymap="$RUNNER_TEMP/ttymap"
+          git -c advice.detachedHead=false clone -q --depth 1 --branch "$tag" --filter=blob:none --sparse https://github.com/Kohei-Wada/ttymap "$ttymap"
+          git -C "$ttymap" sparse-checkout set runtime/lua plugins/lua
+          cat > "$RUNNER_TEMP/stylua.toml" <<'END'
+          syntax = "Lua54"
+          column_width = 120
+          indent_type = "Spaces"
+          indent_width = 4
+          quote_style = "AutoPreferDouble"
+          call_parentheses = "Input"
+          collapse_simple_statement = "Always"
+          END
+          cat > "$RUNNER_TEMP/luacheckrc" <<'END'
+          std = "lua54"
+          globals = { "ttymap" }
+          max_line_length = false
+          files["test"] = { read_globals = { "describe", "it" } }
+          END
+          cat > "$RUNNER_TEMP/luarc.json" <<END
+          {
+            "runtime.version": "Lua 5.4",
+            "runtime.path": ["?.lua", "?/init.lua"],
+            "workspace.library": ["$ttymap/runtime/lua", "$ttymap/plugins/lua"],
+            "workspace.checkThirdParty": false
+          }
+          END
+          nix build --no-link --print-out-paths --inputs-from "github:Kohei-Wada/ttymap/$tag" \
+            nixpkgs#stylua nixpkgs#lua54Packages.luacheck nixpkgs#lua-language-server | sed 's|$|/bin|' >> "$GITHUB_PATH"
+      - name: Form (StyLua)
+        if: ${{ !cancelled() }}
+        run: stylua --config-path "$RUNNER_TEMP/stylua.toml" --check .
+      - name: Lint (luacheck)
+        if: ${{ !cancelled() }}
+        run: luacheck --config "$RUNNER_TEMP/luacheckrc" .
+      - name: Types (lua-language-server)
+        if: ${{ !cancelled() }}
+        run: lua-language-server --check=. --configpath="$RUNNER_TEMP/luarc.json" --checklevel=Warning --logpath="$RUNNER_TEMP/lua-language-server"
