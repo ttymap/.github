@@ -14,30 +14,37 @@ The world in your terminal. Pan it, tilt it into 3D, fly over it, and script all
 <code>"ttymap/ttymap-cars",</code>
 </td>
 <td width="50%" valign="top">
+<a href="https://github.com/ttymap/ttymap-boats"><img src="https://raw.githubusercontent.com/ttymap/ttymap-boats/main/assets/cover.png" alt="A speedboat turning on Tokyo Bay, the Rainbow Bridge behind it"></a>
+<p><b><a href="https://github.com/ttymap/ttymap-boats">ttymap-boats</a></b>: drive a speedboat, a jet ski or a ferry on the sea, lakes and wide rivers, and under the bridges.</p>
+<code>"ttymap/ttymap-boats",</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://github.com/ttymap/ttymap-creatures"><img src="https://raw.githubusercontent.com/ttymap/ttymap-creatures/main/assets/cover.png" alt="A green dragon, a whale and a phoenix over a mountain at dusk"></a>
 <p><b><a href="https://github.com/ttymap/ttymap-creatures">ttymap-creatures</a></b>: dragons, whales, a phoenix, an airship and more fly beside you in 3D, and a dragon to ride.</p>
 <code>"ttymap/ttymap-creatures",</code>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/ttymap/ttymap-weather"><img src="https://raw.githubusercontent.com/ttymap/ttymap-weather/main/assets/weather.png" alt="The wind around Tokyo Bay as arrows, and the weather in Tokyo"></a>
 <p><b><a href="https://github.com/ttymap/ttymap-weather">ttymap-weather</a></b>: see the wind on the map, as arrows or drifting trails, and the next twelve hours at any point, from Open-Meteo.</p>
 <code>"ttymap/ttymap-weather",</code>
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/ttymap/ttymap-directions"><img src="https://raw.githubusercontent.com/ttymap/ttymap-directions/main/assets/cover.png" alt="A route drawn in magenta through Kanda and Nihonbashi in 3D"></a>
 <p><b><a href="https://github.com/ttymap/ttymap-directions">ttymap-directions</a></b>: a route by car, bicycle, on foot or by train and bus, its turns, and a flight along it.</p>
 <code>"ttymap/ttymap-directions",</code>
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 <a href="https://github.com/ttymap/ttymap-demos"><img src="https://raw.githubusercontent.com/ttymap/ttymap-demos/main/assets/cover.png" alt="An airliner over Tokyo Bay on its approach to Haneda"></a>
 <p><b><a href="https://github.com/ttymap/ttymap-demos">ttymap-demos</a></b>: sit back and watch scripted scenes in 3D, the camera moving by itself.</p>
 <code>"ttymap/ttymap-demos",</code>
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td colspan="2" valign="top">
 <p><b>Add it</b> to <code>~/.config/ttymap/init.lua</code>, and ttymap fetches it on its next start:</p>
 
 ```lua
