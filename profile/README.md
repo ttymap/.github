@@ -57,6 +57,7 @@ require("ttymap.pack").setup({
 These come with ttymap; nothing to add.
 
 - [ttymap-aircraft](https://github.com/ttymap/ttymap-aircraft): live aircraft from the OpenSky feed, as markers, a list, and airliners in 3D
+- [ttymap-satellite](https://github.com/ttymap/ttymap-satellite): the ISS, Hubble and other satellites where they are now, as models at their height in 3D
 - [ttymap-quake](https://github.com/ttymap/ttymap-quake): the past day's earthquakes from USGS
 - [ttymap-wiki](https://github.com/ttymap/ttymap-wiki): Wikipedia articles near the map's center
 - [ttymap-terminator](https://github.com/ttymap/ttymap-terminator): the line between day and night
